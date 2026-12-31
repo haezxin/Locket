@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Golden Heart Locket</title>
+    <meta
+      name="description"
+      content="An interactive 3D gold heart locket opening into a candlelit cabin of spinning vinyl memories."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:ital,wght@1,300;1,400;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Critical inline styles so the cute loading screen renders immediately with zero skeleton flash -->
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #0c0806;
+      }
+      #loader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(circle at 50% 42%, #241710 0%, #0d0806 78%);
+      }
+    </style>
+    <script type="module" crossorigin src="/assets/index-B9fRZIky.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/three-D8c5t2pF.js">
+    <link rel="modulepreload" crossorigin href="/assets/gsap-DdEiTQuA.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BIyu9eLb.css">
+  </head>
+  <body>
+    <div id="app" data-scene="locket-dropping">
+      <canvas id="stage" aria-label="Interactive 3D golden love locket and cozy cabin"></canvas>
+
+      <div class="film-grain" aria-hidden="true"></div>
+      <div id="portal-veil" class="portal-veil" aria-hidden="true"></div>
+
+      <div id="loader" class="loader-curtain" role="status" aria-live="polite">
+        <div class="loader-card">
+          <div class="loader-charm" aria-hidden="true">
+            <span class="loader-aura"></span>
+            <svg class="loader-sparkle loader-sparkle--1" viewBox="0 0 16 16" width="14" height="14" fill="currentColor">
+              <path d="M8 0l1.7 6.3L16 8l-6.3 1.7L8 16l-1.7-6.3L0 8l6.3-1.7L8 0Z" />
+            </svg>
+            <svg class="loader-sparkle loader-sparkle--2" viewBox="0 0 16 16" width="10" height="10" fill="currentColor">
+              <path d="M8 0l1.7 6.3L16 8l-6.3 1.7L8 16l-1.7-6.3L0 8l6.3-1.7L8 0Z" />
+            </svg>
+            <svg class="loader-note" viewBox="0 0 20 20" width="15" height="15" fill="currentColor">
+              <path d="M15 3v9.2a2.8 2.8 0 1 1-1.6-2.5V6.2L8.4 7.5v6.7a2.8 2.8 0 1 1-1.6-2.5V5.2L15 3Z" />
+            </svg>
+            <svg class="loader-heart" viewBox="0 0 64 60" width="58" height="54" fill="none">
+              <defs>
+                <linearGradient id="locketGold" x1="12" y1="8" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fff0c4" />
+                  <stop offset="48%" stop-color="#e9be69" />
+                  <stop offset="100%" stop-color="#a8762c" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M32 54C32 54 6 37.5 6 19.2C6 10.6 12.6 4.5 20.6 4.5C25.7 4.5 29.8 7.2 32 11.2C34.2 7.2 38.3 4.5 43.4 4.5C51.4 4.5 58 10.6 58 19.2C58 37.5 32 54 32 54Z"
+                fill="url(#locketGold)"
+                stroke="#fff2ce"
+                stroke-width="1.6"
+              />
+              <circle cx="32" cy="27" r="4.5" fill="#fff7df" opacity="0.9" />
+            </svg>
+          </div>
+          <p class="loader-title">Opening your keepsake&hellip;</p>
+          <span class="loader-sub">Tucking away our favorite songs &amp; letters</span>
+          <div class="loader-bar" aria-hidden="true">
+            <span class="loader-bar-fill"></span>
+          </div>
+        </div>
+      </div>
+
+      <div id="webgl-fallback" class="webgl-fallback" hidden>
+        <div class="fallback-card">
+          <h1>Golden Heart Locket</h1>
+          <p>
+            This interactive 3D experience needs WebGL. Turn on hardware acceleration or open it in a
+            modern desktop or mobile browser.
+          </p>
+        </div>
+      </div>
+
+      <!-- Top-left: scene navigation (separate from sound) -->
+      <div class="hud-left">
+        <button id="btn-replay-drop" class="float-btn expand-btn" type="button" aria-label="Drop locket">
+          <span class="float-btn-icon heart-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 22" width="15" height="14" fill="currentColor">
+              <path d="M12 21s-9.5-6.1-9.5-12.6C2.5 4.9 5 2.5 8.1 2.5c1.7 0 3.1.9 3.9 2.2.8-1.3 2.2-2.2 3.9-2.2 3.1 0 5.6 2.4 5.6 5.9C21.5 14.9 12 21 12 21Z" />
+            </svg>
+          </span>
+          <span class="expand-label">Drop Locket</span>
+        </button>
+
+        <button id="btn-back" class="float-btn back-btn" type="button" hidden aria-label="Go back to the locket">
+          <span class="float-btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none">
+              <path d="M10 3.5L5.5 8l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="back-label">Go back</span>
+        </button>
+      </div>
+
+      <!-- Top-right: default volume slider + mute toggle -->
+      <div class="hud-right">
+        <div class="volume-control">
+          <button id="btn-sound" class="float-btn sound-btn" type="button" aria-pressed="false" aria-label="Mute sound" title="Mute / unmute (M)">
+            <span class="float-btn-icon" aria-hidden="true">
+              <svg class="icon-sound-on" viewBox="0 0 18 18" width="16" height="16" fill="none">
+                <path d="M3 6.8h3.2L10.2 3.5v11l-4-3.3H3V6.8Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+                <path d="M12.8 6.4a3.6 3.6 0 0 1 0 5.2M14.8 4.4a6.4 6.4 0 0 1 0 9.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+              </svg>
+              <svg class="icon-sound-off" viewBox="0 0 18 18" width="16" height="16" fill="none">
+                <path d="M3 6.8h3.2L10.2 3.5v11l-4-3.3H3V6.8Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+                <path d="M12.6 6.6l3.4 4.8M16 6.6l-3.4 4.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+              </svg>
+            </span>
+          </button>
+          <input
+            id="volume-slider"
+            class="volume-slider"
+            type="range"
+            min="0"
+            max="100"
+            value="72"
+            aria-label="Volume"
+          />
+        </div>
+      </div>
+
+      <!-- Opened-locket line -->
+      <section id="locket-prompt" class="locket-prompt is-hidden" aria-live="polite">
+        <h1 id="locket-headline" class="locket-headline">Sifting through the sands of yesterday</h1>
+      </section>
+
+      <!-- Memory letter: opens on its own when a record lands on the platter -->
+      <aside id="memory-letter" class="memory-letter" aria-hidden="true" role="dialog" aria-labelledby="letter-heading">
+        <div class="letter-shell">
+          <div class="letter-paper">
+            <div class="letter-meta-row">
+              <span id="letter-track-num" class="mono-tag">SIDE A &middot; 01</span>
+              <span id="letter-date" class="mono-tag">Chapter I</span>
+              <button id="btn-close-letter" class="letter-close-btn" type="button" aria-label="Close letter" title="Close letter (Esc)">
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true">
+                  <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+                </svg>
+              </button>
+            </div>
+            <p id="letter-salutation" class="letter-salutation">My Dearest,</p>
+            <h2 id="letter-heading" class="letter-heading">Look at the Stars, Look How They Shine for You</h2>
+            <div id="letter-body" class="letter-body"></div>
+            <p id="letter-signoff" class="letter-signoff">Always yours,</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Bottom: Now playing (record) -->
+      <div id="now-playing" class="now-playing" hidden>
+        <button id="now-playing-btn" class="now-playing-core" type="button" title="Show or hide the letter (L)">
+          <span id="np-eq" class="np-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span id="np-kicker" class="np-kicker">Now playing</span>
+          <span class="np-divider" aria-hidden="true"></span>
+          <span id="np-title" class="np-title">Yellow — Coldplay</span>
+        </button>
+        <p id="np-hint" class="np-hint">Drag the stylus off the record to pause</p>
+      </div>
+
+      <div id="hover-tooltip" class="hover-tooltip" aria-hidden="true"></div>
+    </div>
+
+  </body>
+</html>
